@@ -9,8 +9,8 @@ Hence, to simulate pthread, which means doing [IPC](http://en.wikipedia.org/wiki
 * Object
   object的读写很简单，write的时候是overwrite，read则是read。
   in terms of api 简单的usage可以是：
-  > Server.setObject(objectName:str,objectVlaue:object);
+  >Server.setObject(objectName:str,objectVlaue:object);
   或者是
-  > Server.getObject(objectName:srt);
+  >Server.getObject(objectName:srt);
 * Array 
   Need Luna's advice here。
