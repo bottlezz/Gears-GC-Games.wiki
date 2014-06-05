@@ -1,3 +1,8 @@
 # Welcome to the Gears-GC-Games wiki!
 
 ## JavaScript Api
+I think the design should be like pthread. Since the devs are using the platform but can't access or modify the server code, so the server is more like the OS, while the client app is more like a process.
+Hence, to simulate pthread, which means doing [IPC](http://en.wikipedia.org/wiki/Inter-process_communication) , hence we need broadcasting and maybe peer to peer communication, and also shared memory.
+
+### Shared memory
+我认为我们的shared memory 和 pthread 不同之处在于base system 以及 use case， 首先是base system，我们的share memory在web server上，并且是用variable来存储的。而 pthread 的system 是 OS，是一个memory block，并非变量，developer 则需要声明memory的长度。从usage 来讲，我并不认为pthread 很好读懂，是需要learn的。what dev really need， 只是一个共享的变量，而我们需要design的就是 w/r operation。
