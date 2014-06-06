@@ -1,4 +1,4 @@
-# Gears-GC-Games wiki
+# Gears-GC-Games wiki Draft
 
 ## JavaScript Api
 I think the design should be like pthread. Since the devs are using the platform but can't access or modify the server code, so the server is more like the OS, while the client app is more like a process.
