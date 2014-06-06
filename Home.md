@@ -17,16 +17,7 @@ object的读写很简单，write的时候是overwrite，read则是read。in term
 或者是
 
 `server.getObject(objectName:str);`
-***
 
-新的想法 要不要叫GCObject，然后作为一个class
-
-`var sharedObject= new GCObject()'
-
-然后sharedObject可以作为全局变量，并且是singleton. 问题是，想不到怎么做unique indexing。当然GCObject('key')可以解决问题，但是这样就不像通常的class用法了。
-
-
-***
 
 #### Array 
 
@@ -40,3 +31,13 @@ Api 应该是：
 
 `server.addToList(listName:str, value:object)`
 
+***
+
+新的想法 要不要叫GCObject，然后作为一个class
+
+`var sharedObject= new GCObject()'
+
+然后sharedObject可以作为全局变量，并且是singleton. 问题是，想不到怎么做unique indexing。当然GCObject('key')可以解决问题，但是这样就不像通常的class用法了。
+
+
+***
