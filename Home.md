@@ -8,6 +8,8 @@ Hence, to simulate pthread, which means doing [IPC](http://en.wikipedia.org/wiki
 我认为我们的shared memory 和 pthread 不同之处在于base system 以及 use case， 首先是base system，我们的share memory在web server上，并且是用variable来存储的。而 pthread 的system 是 OS，是一个memory block，并非变量，developer 则需要声明memory的长度。从usage 来讲，我并不认为pthread 很好读懂，是需要learn的。what dev really need， 只是一个共享的变量，而我们需要design的就是 w/r operation。 而javascript 给了我们很好的example，object 和 array 两个type就可以很好的 handle 所有变量所需要的数据结构。
 #### Object
 
+
+
 object的读写很简单，write的时候是overwrite，read则是read。in terms of api 简单的usage可以是：
 
 `server.setObject(objectName:str,objectVlaue:object);`
@@ -15,6 +17,16 @@ object的读写很简单，write的时候是overwrite，read则是read。in term
 或者是
 
 `server.getObject(objectName:str);`
+***
+
+新的想法 要不要叫GCObject，然后作为一个class
+
+`var sharedObject= new GCObject()'
+
+然后sharedObject可以作为全局变量，并且是singleton. 问题是，想不到怎么做unique indexing。当然GCObject('key')可以解决问题，但是这样就不像通常的class用法了。
+
+
+***
 
 #### Array 
 
@@ -27,5 +39,4 @@ Api 应该是：
 `server.getList(listName:str);`
 
 `server.addToList(listName:str, value:object)`
-
 
