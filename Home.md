@@ -40,10 +40,12 @@ Api 应该是：
 然后sharedObject可以作为全局变量，并且是singleton. 问题是，想不到怎么做unique indexing。当然GCObject('key')可以解决问题，但是这样就不像通常的class用法了。
 
 有个方法用来拿到自己报的变量名字，用变量名字，作为全局变量在server的key就好了。此方法比较hack，不知道会不会fail。
+```javascript
 function getVarName(v) {
     for (var key in window) {
         if (window[key] === v)
             return key;
     }
-}
+  }
+```
 ***
