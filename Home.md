@@ -95,11 +95,14 @@ get:
 //if autoSync == true
 myvalue = globalvar.value;
 //else if autoSync == fale;
-myvalue = globalvar.getValue;
+myvalue = globalvar.getValue();
 ```
 
 ### List
+
+set:
 ```javascript
+server.registerList(key:str,autoSync:bool(default true));
 ```
 
 ## Web Server （web server, http session 向的api）
