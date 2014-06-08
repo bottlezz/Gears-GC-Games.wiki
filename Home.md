@@ -64,7 +64,13 @@ Gearsgc 是个class，其method api 分为两个部分，一部分是控制share
 ## Global Variable (Pthread，IPC 向的api）
 ### Object
 Object Type 是GearsgcObj。因为需要server crate一块memory，所以需要通过Gearsgc来create这样的object。
-
+```javascript
+GearsgcObj{
+  value;
+  lastUpdateBy;
+  lastUpdateTime;
+}
+```
 set:
 
 ```javascript
