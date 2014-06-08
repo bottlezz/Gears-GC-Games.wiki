@@ -100,9 +100,35 @@ myvalue = globalvar.getValue();
 
 ### List
 
-set:
-```javascript
-server.registerList(key:str,autoSync:bool(default true));
+
+```jvascript
+Gearsgclist{
+  add(item:Obj)//push back
+  indexOf(item:Obj);
+  get(index:int);
+  removeByIndex(index:int);
+  removeByValue(value:Obj);
+  update(index:int,value:obj);
+  clear();
+  top();
+  size();
+  //potential
+  removeRange(start:int,end:int);
+}
+
 ```
+create:
+```javascript
+var globalList= server.registerList(key:str,autoSync:bool(default true));//return gearsgcList
+```
+
+add:
+```javascript
+globalList.add(item:Obj);
+```
+find:
+```javascript
+
+
 
 ## Web Server （web server, http session 向的api）
