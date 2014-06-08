@@ -95,7 +95,7 @@ get:
 //if autoSync == true
 myvalue = globalvar.value;
 //else if autoSync == fale;
-myvalue = globalvar.value;
+myvalue = globalvar.getValue;
 ```
 
 ### List
