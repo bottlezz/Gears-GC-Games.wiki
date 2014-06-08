@@ -69,6 +69,11 @@ GearsgcObj{
   value;
   lastUpdateBy;
   lastUpdateTime;
+  save();
+  setValue(value:obj){
+    value=value;
+    this.save();
+  }
 }
 ```
 set:
@@ -80,6 +85,7 @@ var globalvar= server.registerObject(key:str,autoSync:bool(default true));
 globalvar.setVlaue(value:obj);
 //or
 globalvar.value=someObject;
+globalvar.save();
 
 ```
 
@@ -91,5 +97,6 @@ myvalue = globalvar.value;
 
 ### List
 ```javascript
+```
 
 ## Web Server （web server, http session 向的api）
