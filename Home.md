@@ -48,4 +48,41 @@ function getVarName(v) {
     }
   }
 ```
+
+想了一下，这样可能不太好写api，下面我再分析and写新的api。
 ***
+### GearsGC
+首先要连接到web socket server，需要一个GearsGC Object，就是以前的 gamecenter，姑且命名为Gearsgc。
+此处将参考socketio来修改订正。
+```javascript
+server = new Gearsgc();
+server.connect();
+```
+
+Gearsgc 是个class，其method api 分为两个部分，一部分是控制shared memory的，一部分是webserver keep trace connection的。因为GearsGC兼具了webserver和 game server 两部分，所以可以相对分开来structure api。
+
+## Global Variable (Pthread，IPC 向的api）
+### Object
+Object Type 是GearsgcObj。因为需要server crate一块memory，所以需要通过Gearsgc来create这样的object。
+
+set:
+
+```javascript
+//carete object
+var globalvar= server.registerObject(key:str,autoSync:bool(default true));
+//set
+globalvar.setVlaue(value:obj);
+//or
+globalvar.value=someObject;
+
+```
+
+get:
+```javascript
+myvalue = globalvar.value;
+
+```
+
+
+
+## Web Server （web server, http session 向的api）
