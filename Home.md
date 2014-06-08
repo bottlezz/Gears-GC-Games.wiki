@@ -74,6 +74,7 @@ GearsgcObj{
     value=value;
     this.save();
   }
+  getValue();
 }
 ```
 set:
@@ -91,8 +92,10 @@ globalvar.save();
 
 get:
 ```javascript
+//if autoSync == true
 myvalue = globalvar.value;
-
+//else if autoSync == fale;
+myvalue = globalvar.value;
 ```
 
 ### List
