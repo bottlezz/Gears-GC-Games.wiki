@@ -1,5 +1,8 @@
 # Gears-GC-Games wiki Draft
 
+Friendly Link:
+[Gears-GC-Android Wiki](https://github.com/bottlezz/Gears-GC-Android/wiki)
+
 ## JavaScript Api
 I think the design should be like pthread. Since the devs are using the platform but can't access or modify the server code, so the server is more like the OS, while the client app is more like a process.
 Hence, to simulate pthread, which means doing [IPC](http://en.wikipedia.org/wiki/Inter-process_communication) , hence we need broadcasting and maybe peer to peer communication, and also shared memory.
