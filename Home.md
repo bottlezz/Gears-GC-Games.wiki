@@ -134,4 +134,18 @@ find:
 
 ```
 
+Redefine GcObject:
+```javascript
+GcObject(Key){
+  val(item:obj); //getter and setter, leave item null will be getter;
+  checkIn(); //submit data to server;
+  checkOut(func: CallBack); // fetch data and update local, could assign a call back function
+  this.key=key;
+  this.value=null;
+  this.autoSync=0; // when false , have to do checkOut manually.
+  return this;
+}
+```
+
+
 ## Web Server （web server, http session 向的api）
